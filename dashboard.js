@@ -40,13 +40,11 @@ module.exports = function startDashboard(client, getSettings) {
     </body></html>`);
   });
 
-  app.get('/login', (req, res) => {
-    const clientId = process.env.CLIENT_ID || client.user.id;
-    const redirectUri = process.env.REDIRECT_URI || ('https://' + req.get('host') + '/callback');
-    const authUrl = 'https://discord.com' + clientId +
-      '&redirect_uri=' + encodeURIComponent(redirectUri) +
-      '&response_type=code&scope=identify%20guilds';
-    res.redirect(authUrl);
+    app.get('/login', (req, res) => {
+    const clientId = client.user.id;
+    const redirectUri = encodeURIComponent('https://onrender.com');
+    const url = 'https://discord.com' + clientId + '&redirect_uri=' + redirectUri + '&response_type=code&scope=identify%20guilds';
+    res.send('<script>window.location.href="' + url + '";</script><a href="' + url + '">Click here to Login with Discord</a>');
   });
 
   app.get('/callback', async (req, res) => {
