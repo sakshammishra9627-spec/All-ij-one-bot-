@@ -213,6 +213,6 @@ client.on('interactionCreate', async i => {
     return i.reply(`${m.user.tag} ko ban kar diya gaya.`);
   }
 });
-}
+});
 startDashboard(client, getSettings);
 client.login(process.env.TOKEN);
