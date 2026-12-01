@@ -41,7 +41,7 @@ module.exports = function startDashboard(client, getSettings) {
   });
 
       
-  app  app.get('/login', (req, res) => {
+  app.get('/login', (req, res) => {
     const u = new URL('https://discord.com');
     u.searchParams.set('client_id', '1577261637340106872');
     u.searchParams.set('response_type', 'code');
