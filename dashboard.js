@@ -40,26 +40,30 @@ module.exports = function startDashboard(client, getSettings) {
     </body></html>`);
   });
 
-    app.get('/login', (req, res) => {
-    const clientId = client.user.id;
-    const redirectUri = encodeURIComponent('https://onrender.com');
-    const url = 'https://discord.com' + clientId + '&redirect_uri=' + redirectUri + '&response_type=code&scope=identify%20guilds';
-    res.send('<script>window.location.href="' + url + '";</script><a href="' + url + '">Click here to Login with Discord</a>');
+      
+  app  app.get('/login', (req, res) => {
+    const u = new URL('https://discord.com');
+    u.searchParams.set('client_id', '1577261637340106872');
+    u.searchParams.set('response_type', 'code');
+    u.searchParams.set('redirect_uri', 'https://onrender.com');
+    u.searchParams.set('scope', 'identify guilds');
+    res.redirect(u.toString());
   });
-
-  app.get('/callback', async (req, res) => {
+.get('/callback', async (req, res) => {
     if (!req.query.code) return res.redirect('/');
     try {
       const clientId = process.env.CLIENT_ID || client.user.id;
       const redirectUri = process.env.REDIRECT_URI || ('https://' + req.get('host') + '/callback');
       const params = new URLSearchParams({
         client_id: clientId,
-        client_secret: process.env.CLIENT_SECRET,
-        grant_type: 'authorization_code',
-        code: req.query.code,
-        redirect_uri: redirectUri
-      });
-      const tokenRes = await axios.post('https://discord.com', params);
+              const api = 'https://discord.com';
+      const tokenRes = await axios.post(api + '/oauth2/token', params);
+      const headers = { Authorization: 'Bearer ' + tokenRes.data.access_token };
+      const [userRes, guildsRes] = await Promise.all([
+        axios.get(api + '/users/@me', { headers }),
+        axios.get(api + '/users/@me/guilds', { headers })
+      ]);
+
       const headers = { Authorization: `Bearer ${tokenRes.data.access_token}` };
       const [userRes, guildsRes] = await Promise.all([
         axios.get('https://discord.com', { headers }),
