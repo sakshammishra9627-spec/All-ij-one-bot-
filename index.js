@@ -4,6 +4,7 @@ const {
 } = require('discord.js');
 const { createCanvas, loadImage } = require('@napi-rs/canvas');
 const startDashboard = require('./dashboard');
+const { extraCommands, handleExtra } = require('./commands');
 
 const client = new Client({
   intents: [
@@ -117,8 +118,8 @@ const commands = [
 client.once('ready', async () => {
   console.log(`Bot Online: ${client.user.tag}`);
   const rest = new REST({ version: '10' }).setToken(process.env.TOKEN);
-  await rest.put(Routes.applicationCommands(client.user.id), { body: commands });
-});
+    await rest.put(Routes.applicationCommands(client.user.id), { body: [...commands, ...extraCommands] });
+
 
 // Member Join Event
 client.on('guildMemberAdd', async member => {
@@ -183,6 +184,8 @@ client.on('messageDelete', async msg => {
 
 // Slash Commands Handler
 client.on('interactionCreate', async i => {
+    if (await handleExtra(i, client)) return;
+
   if (!i.isChatInputCommand()) return;
 
   if (i.commandName === 'level') {
