@@ -49,7 +49,7 @@ module.exports = function startDashboard(client, getSettings) {
     u.searchParams.set('scope', 'identify guilds');
     res.redirect(u.toString());
   });
-.get('/callback', async (req, res) => {
+ app.get('/callback', async (req, res) => {
     if (!req.query.code) return res.redirect('/');
     try {
       const clientId = process.env.CLIENT_ID || client.user.id;
