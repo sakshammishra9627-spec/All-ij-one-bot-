@@ -40,10 +40,11 @@ module.exports = function startDashboard(client, getSettings) {
     </body></html>`);
   });
 
-  app.get('/login', (req, res) => {
+    app.get('/login', (req, res) => {
     const redirect = encodeURIComponent(process.env.REDIRECT_URI);
     res.redirect(`https://discord.com{process.env.CLIENT_ID}&redirect_uri=${redirect}&response_type=code&scope=identify%20guilds`);
   });
+
 
   app.get('/callback', async (req, res) => {
     if (!req.query.code) return res.redirect('/');
