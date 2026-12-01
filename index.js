@@ -214,6 +214,6 @@ client.on('interactionCreate', async i => {
   }
 });
 
-// Start Web Dashboard & Login Bot
+
 startDashboard(client, getSettings);
 client.login(process.env.TOKEN);
